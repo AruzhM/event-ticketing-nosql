@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Страница-1">
+    <mxGraphModel dx="1557" dy="1511" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\n    V[\&quot;&lt;b&gt;venues&lt;/b&gt;&lt;br/&gt;────────────&lt;br/&gt;_id: ObjectId&lt;br/&gt;name: String&lt;br/&gt;city: String&lt;br/&gt;address: String&lt;br/&gt;capacity: Int32\&quot;]\n\n    subgraph E[\&quot;events\&quot;]\n        direction TB\n        EF[\&quot;_id: ObjectId&lt;br/&gt;title: String&lt;br/&gt;description: String&lt;br/&gt;category: String&lt;br/&gt;eventDate: Date&lt;br/&gt;city: String&lt;br/&gt;venueId: ObjectId&lt;br/&gt;status: String\&quot;]\n        T[\&quot;&lt;b&gt;ticketTiers[]&lt;/b&gt;&lt;br/&gt;Embedded array&lt;br/&gt;────────────&lt;br/&gt;tierId: ObjectId&lt;br/&gt;name: String&lt;br/&gt;price: Decimal128&lt;br/&gt;totalQuantity: Int32&lt;br/&gt;availableQuantity: Int32\&quot;]\n        EF ---|\&quot;1 : N — Embedding\&quot;| T\n    end\n\n    A[\&quot;&lt;b&gt;attendees&lt;/b&gt;&lt;br/&gt;────────────&lt;br/&gt;_id: ObjectId&lt;br/&gt;fullName: String&lt;br/&gt;email: String&lt;br/&gt;phone: String&lt;br/&gt;registeredAt: Date\&quot;]\n\n    O[\&quot;&lt;b&gt;orders&lt;/b&gt;&lt;br/&gt;────────────&lt;br/&gt;_id: ObjectId&lt;br/&gt;attendeeId: ObjectId&lt;br/&gt;eventId: ObjectId&lt;br/&gt;tierId: ObjectId&lt;br/&gt;quantity: Int32&lt;br/&gt;unitPrice: Decimal128&lt;br/&gt;totalAmount: Decimal128&lt;br/&gt;orderDate: Date&lt;br/&gt;status: String\&quot;]\n\n    EF -. \&quot;N : 1 — venueId\&quot; .-&gt; V\n    O -. \&quot;N : 1 — attendeeId\&quot; .-&gt; A\n    O -. \&quot;N : 1 — eventId\&quot; .-&gt; EF\n    O -. \&quot;N : 1 — tierId\&quot; .-&gt; T\n\n    classDef collection fill:#EAF1FA,stroke:#54759B,color:#111111\n    classDef embedded fill:#E8F5E9,stroke:#388E3C,color:#111111\n\n    class V,A,O,EF collection\n    class T embedded\n    style E fill:#F5F8FC,stroke:#54759B,color:#111111\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="vfIvxw-2C0s96EkXIokX-0">
+          <mxCell connectable="0" parent="WIyWlLk6GJQsqaUBKTNV-1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="events" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F8FC;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="events" id="vfIvxw-2C0s96EkXIokX-1">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-0" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F8FC;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="428" width="660" x="490" y="772" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="_id: ObjectId&#xa;title: String&#xa;description: String&#xa;category: String&#xa;eventDate: Date&#xa;city: String&#xa;venueId: ObjectId&#xa;status: String" mermaidId="n:EF" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="_id: ObjectId&#xa;title: String&#xa;description: String&#xa;category: String&#xa;eventDate: Date&#xa;city: String&#xa;venueId: ObjectId&#xa;status: String" id="vfIvxw-2C0s96EkXIokX-2">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="168.60504201680672" x="26.6218487394958" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;ticketTiers[]&lt;/b&gt;&#xa;Embedded array&#xa;────────────&#xa;tierId: ObjectId&#xa;name: String&#xa;price: Decimal128&#xa;totalQuantity: Int32&#xa;availableQuantity: Int32" mermaidId="n:T" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E8F5E9;strokeColor=#388E3C;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;ticketTiers[]&lt;/b&gt;&#xa;Embedded array&#xa;────────────&#xa;tierId: ObjectId&#xa;name: String&#xa;price: Decimal128&#xa;totalQuantity: Int32&#xa;availableQuantity: Int32" id="vfIvxw-2C0s96EkXIokX-3">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E8F5E9;strokeColor=#388E3C;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="277" width="185.23" x="464.77" y="128" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="1 : N — Embedding" mermaidId="e:EF-&gt;T#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.35;strokeWidth=2;" mermaidBaseValue="1 : N — Embedding" id="vfIvxw-2C0s96EkXIokX-4">
+          <mxCell edge="1" parent="vfIvxw-2C0s96EkXIokX-1" source="vfIvxw-2C0s96EkXIokX-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.35;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;startSize=8;endSize=8;" target="vfIvxw-2C0s96EkXIokX-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="228.50420168067228" y="200" />
+                <mxPoint x="228.50420168067228" y="224" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;venues&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;name: String&#xa;city: String&#xa;address: String&#xa;capacity: Int32" mermaidId="n:V" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;venues&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;name: String&#xa;city: String&#xa;address: String&#xa;capacity: Int32" id="vfIvxw-2C0s96EkXIokX-5">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-0" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="210" x="1262" y="791" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;attendees&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;fullName: String&#xa;email: String&#xa;phone: String&#xa;registeredAt: Date" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;attendees&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;fullName: String&#xa;email: String&#xa;phone: String&#xa;registeredAt: Date" id="vfIvxw-2C0s96EkXIokX-6">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-0" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="210" x="500" y="340" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;orders&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;attendeeId: ObjectId&#xa;eventId: ObjectId&#xa;tierId: ObjectId&#xa;quantity: Int32&#xa;unitPrice: Decimal128&#xa;totalAmount: Decimal128&#xa;orderDate: Date&#xa;status: String" mermaidId="n:O" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;orders&lt;/b&gt;&#xa;────────────&#xa;_id: ObjectId&#xa;attendeeId: ObjectId&#xa;eventId: ObjectId&#xa;tierId: ObjectId&#xa;quantity: Int32&#xa;unitPrice: Decimal128&#xa;totalAmount: Decimal128&#xa;orderDate: Date&#xa;status: String" id="vfIvxw-2C0s96EkXIokX-7">
+          <mxCell parent="vfIvxw-2C0s96EkXIokX-0" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EAF1FA;strokeColor=#54759B;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="339" width="220" x="10" y="757" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="N : 1 — venueId" mermaidId="e:EF-&gt;V#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="N : 1 — venueId" id="vfIvxw-2C0s96EkXIokX-8">
+          <mxCell edge="1" parent="vfIvxw-2C0s96EkXIokX-0" source="vfIvxw-2C0s96EkXIokX-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="vfIvxw-2C0s96EkXIokX-5">
+            <mxGeometry relative="1" x="-0.2593" as="geometry">
+              <Array as="points">
+                <mxPoint x="685.2" y="876" />
+                <mxPoint x="1003" y="876" />
+                <mxPoint x="1003" y="877" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="N : 1 — attendeeId" mermaidId="e:O-&gt;A#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.26;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="N : 1 — attendeeId" id="vfIvxw-2C0s96EkXIokX-9">
+          <mxCell edge="1" parent="vfIvxw-2C0s96EkXIokX-0" source="vfIvxw-2C0s96EkXIokX-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.26;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="vfIvxw-2C0s96EkXIokX-6">
+            <mxGeometry relative="1" x="-0.0899" as="geometry">
+              <Array as="points">
+                <mxPoint x="230" y="626" />
+                <mxPoint x="500" y="626" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="N : 1 — eventId" mermaidId="e:O-&gt;EF#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="N : 1 — eventId" id="vfIvxw-2C0s96EkXIokX-10">
+          <mxCell edge="1" parent="vfIvxw-2C0s96EkXIokX-0" source="vfIvxw-2C0s96EkXIokX-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="vfIvxw-2C0s96EkXIokX-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="N : 1 — tierId" mermaidId="e:O-&gt;T#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.74;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="N : 1 — tierId" id="vfIvxw-2C0s96EkXIokX-11">
+          <mxCell edge="1" parent="vfIvxw-2C0s96EkXIokX-0" source="vfIvxw-2C0s96EkXIokX-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.74;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="vfIvxw-2C0s96EkXIokX-3">
+            <mxGeometry relative="1" x="-0.0814" as="geometry">
+              <Array as="points">
+                <mxPoint x="230" y="1070" />
+                <mxPoint x="388" y="1070" />
+                <mxPoint x="388" y="1080.1" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
