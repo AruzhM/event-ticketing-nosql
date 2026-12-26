@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.116 Safari/537.36">
   <diagram id="R2lEEEUBdFMjLlhIrx00" name="Страница-1">
-    <mxGraphModel dx="951" dy="922" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0" extFonts="Permanent Marker^https://fonts.googleapis.com/css?family=Permanent+Marker">
+    <mxGraphModel dx="1046" dy="1014" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0" extFonts="Permanent Marker^https://fonts.googleapis.com/css?family=Permanent+Marker">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -266,11 +266,6 @@
             <mxRectangle height="30" width="220" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hrk6nnGwAhghtQoh6tKK-6" edge="1" parent="C-vyLk0tnHw3VtMMgP7b-23" source="C-vyLk0tnHw3VtMMgP7b-23" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.01;entryY=0.685;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2.5" y="87.39999999999998" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="hrk6nnGwAhghtQoh6tKK-82" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;" value="Ticket Tiers" vertex="1">
           <mxGeometry height="230" width="250" x="520" y="460" as="geometry" />
         </mxCell>
@@ -522,7 +517,7 @@
         <mxCell id="hrk6nnGwAhghtQoh6tKK-127" connectable="0" parent="hrk6nnGwAhghtQoh6tKK-124" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=right;verticalAlign=bottom;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
           <mxGeometry relative="1" x="1" as="geometry" />
         </mxCell>
-        <mxCell id="hrk6nnGwAhghtQoh6tKK-131" edge="1" parent="1" source="C-vyLk0tnHw3VtMMgP7b-2" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0.106;exitY=-0.006;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.56;entryY=1.021;entryDx=0;entryDy=0;entryPerimeter=0;" target="hrk6nnGwAhghtQoh6tKK-19" value="">
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-131" edge="1" parent="1" source="C-vyLk0tnHw3VtMMgP7b-2" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0.106;exitY=-0.006;exitDx=0;exitDy=0;exitPerimeter=0;" target="hrk6nnGwAhghtQoh6tKK-19" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="290" y="540" as="sourcePoint" />
             <mxPoint x="450" y="540" as="targetPoint" />
@@ -535,6 +530,21 @@
           <mxGeometry relative="1" x="1" as="geometry">
             <mxPoint x="17" y="11" as="offset" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-138" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;code&gt;Avg. 4 events per venue&lt;/code&gt;" vertex="1">
+          <mxGeometry height="30" width="85" x="360" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-139" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Avg .3 tiers per event" vertex="1">
+          <mxGeometry height="30" width="85" x="615" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-140" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Avg. 50 orders per event" vertex="1">
+          <mxGeometry height="30" width="150" x="327.5" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-142" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Avg. 2 orders per attendee" vertex="1">
+          <mxGeometry height="30" width="170" x="80" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="hrk6nnGwAhghtQoh6tKK-143" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="Avg. 17 orders per tier" vertex="1">
+          <mxGeometry height="30" width="140" x="515" y="740" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
