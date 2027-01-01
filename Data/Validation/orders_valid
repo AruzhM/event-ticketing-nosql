@@ -1,0 +1,74 @@
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'attendeeId',
+      'eventId',
+      'tierId',
+      'quantity',
+      'unitPrice',
+      'totalAmount',
+      'orderDate',
+      'status'
+    ],
+    properties: {
+      attendeeId: {
+        bsonType: 'objectId'
+      },
+      eventId: {
+        bsonType: 'objectId'
+      },
+      tierId: {
+        bsonType: 'objectId'
+      },
+      quantity: {
+        bsonType: 'int',
+        minimum: 1
+      },
+      unitPrice: {
+        bsonType: 'decimal',
+        minimum: 0
+      },
+      totalAmount: {
+        bsonType: 'decimal',
+        minimum: 0
+      },
+      orderDate: {
+        bsonType: 'date'
+      },
+      status: {
+        'enum': [
+          'pending',
+          'paid',
+          'cancelled'
+        ]
+      }
+    }
+  },
+  $expr: {
+    $cond: [
+      {
+        $and: [
+          {
+            $isNumber: '$quantity'
+          },
+          {
+            $isNumber: '$unitPrice'
+          }
+        ]
+      },
+      {
+        $eq: [
+          '$totalAmount',
+          {
+            $multiply: [
+              '$quantity',
+              '$unitPrice'
+            ]
+          }
+        ]
+      },
+      false
+    ]
+  }
+}
