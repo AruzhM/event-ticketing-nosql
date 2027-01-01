@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="Use Case Diagram" id="uc">
+    <mxGraphModel dx="1080" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="255" y="42" width="570" height="714" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Event Ticketing Platform" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="290" y="56" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="Browse upcoming events" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="116" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="View event details and ticket availability" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="195" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="Search events by city and category" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="274" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" value="View attendee order history" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="353" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" value="Purchase tickets" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="432" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" value="View event sales statistics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="511" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u7" value="Cancel an order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="590" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u8" value="Publish a new event" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f2fb;strokeColor=#497ba6;strokeWidth=1.8;fontColor=#122b46;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="320" y="669" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="att" value="Attendee" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#26384b;strokeWidth=2;fontColor=#0f172a;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="95" y="330" width="50" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="att01" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att02" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att03" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att04" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att05" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att07" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="att" target="u7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#26384b;strokeWidth=2;fontColor=#0f172a;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="925" y="420" width="50" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="admin06" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="admin" target="u6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="org" value="Organizer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#26384b;strokeWidth=2;fontColor=#0f172a;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="925" y="600" width="50" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="org06" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="org" target="u6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="org08" style="endArrow=none;startArrow=none;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="org" target="u8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
