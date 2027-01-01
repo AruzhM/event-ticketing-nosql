@@ -1,0 +1,28 @@
+{
+  "name": "event-ticketing-nosql",
+  "version": "1.0.0",
+  "description": "- **University:** Astana IT University\r - **Course:** Advanced Databases (NoSQL)\r - **Assignment:** Assignment 3 — Data Modeling: How to Think in Documents\r - **Topic:** #12 — Event Ticketing Platform\r - **Group:** SE-2525",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AruzhM/event-ticketing-nosql.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AruzhM/event-ticketing-nosql/issues"
+  },
+  "homepage": "https://github.com/AruzhM/event-ticketing-nosql#readme",
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "mongodb": "^8.0.0"
+  }
+}
