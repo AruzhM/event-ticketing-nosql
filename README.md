@@ -1,85 +1,242 @@
-# Event Ticketing Platform — NoSQL
-
-## Project Information
-
-- **University:** Astana IT University
-- **Course:** Advanced Databases (NoSQL)
-- **Assignment:** Assignment 3 — Data Modeling: How to Think in Documents
-- **Topic:** #12 — Event Ticketing Platform
-- **Group:** SE-2525
-
-## Team Members
-
-- Aruzhan Marat
-- Nurzamin Nurtay
+# Event Ticketing Platform — MongoDB
 
 ## Project Overview
 
-The Event Ticketing Platform is a MongoDB-based data model designed to support event discovery, ticket purchases, ticket availability management, and order history in Kazakhstan.
+A NoSQL database project for an event ticketing platform in Kazakhstan, developed for the Advanced Databases (NoSQL) course at Astana IT University.
 
-The database design focuses on efficient read operations, scalability, and data consistency.
+The system supports event discovery, ticket purchases, order management, ticket availability tracking, and sales statistics.
 
-## Database Collections
+## Team Members
 
-| Collection | Description |
+- Aruzhan Marat — SE-2525
+- Nurzamin Nurtay — SE-2525
+
+## Technologies
+
+| Technology | Version |
 |---|---|
-| events | Event information and embedded ticket tiers |
-| venues | Event locations and venue details |
-| attendees | Customer information |
-| orders | Ticket purchases and order history |
+| MongoDB Atlas | 8.0.40 |
+| MongoDB Shell | 2.14.4 |
+| MongoDB Database Tools | 100.20.1 |
+| Node.js | 24.12.0 |
+| npm | 11.6.2 |
+| MongoDB Node.js Driver | 8.0.0 |
+| Faker.js | 10.6.0 |
+| Git | 2.45.1 |
 
-## Data Modeling Approach
+## Database Architecture
 
-- Embedding ticket tiers inside event documents.
-- Referencing venues, attendees, and orders.
-- Supporting a read-heavy application workload.
-- Preventing unbounded document growth.
-- Maintaining historical ticket prices.
+Database name: `Samples`
 
-## Design Patterns
+The database contains four collections:
 
-### Computed Pattern
+| Collection | Initial Documents | Description |
+|---|---:|---|
+| events | 200 | Events and embedded ticket tiers |
+| venues | 50 | Event locations |
+| attendees | 500 | Registered customers |
+| orders | 3000 | Ticket orders |
+| Total | 3750 | Initial dataset |
 
-Stores `soldQuantity` in event documents to improve sales statistics retrieval.
+### Design Patterns
 
-### Extended Reference Pattern
+- **Embedding:** Ticket tiers are stored inside event documents.
+- **Extended Reference Pattern:** Venue names are copied into event documents.
+- **Computed Pattern:** The soldQuantity field stores ticket sales totals.
+- **Referencing:** ObjectId references connect events, venues, attendees, and orders.
 
-Stores `venueName` in event documents to reduce additional database lookups.
+All four collections use strict schema validation with validationAction set to error.
 
 ## Repository Structure
 
-```text
+```
 event-ticketing-nosql/
-├── docs/
-│   └── a3/
-│       ├── ERD diagram
-│       └── CRD diagram
+├── app/
+│   └── index.js
 ├── data/
-│   └── samples/
-│       ├── events.json
-│       ├── venues.json
-│       ├── attendees.json
-│       └── orders.json
+│   ├── attendees.json
+│   ├── events.json
+│   ├── orders.json
+│   ├── venues.json
+│   ├── generate.js
+│   ├── load.js
+│   ├── check_references.js
+│   └── test_validators.js
+├── docs/
+│   ├── a3/
+│   └── midterm/
+├── queries/
+│   └── midterm/
+├── schema/
+│   └── create_collections.js
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-## Database Diagrams
+## Installation and Setup
 
-- [Entity-Relationship Diagram and Collection Relationship Diagram](docs/a3/)
+### 1. Clone the repository
 
-## Sample Documents
+```
+git clone https://github.com/AruzhM/event-ticketing-nosql.git
+cd event-ticketing-nosql
+npm ci
+```
 
-- [MongoDB JSON Samples](data/samples/)
+### 2. Configure MongoDB Connection
 
-## Technologies and Tools
+Create a MongoDB Atlas cluster, configure database access, and allow your current IP address.
 
-- MongoDB
-- MongoDB Compass
-- MongoDB Extended JSON
-- Draw.io
-- GitHub
-- Google Docs
+Set the connection string in PowerShell:
 
-## Project Scope
+```
+$env:MONGODB_URI = Read-Host "Enter MongoDB URI"
+```
 
-This assignment focuses on database modeling and design. The proposed data model will serve as the foundation for the upcoming Midterm Project.
+Enter your MongoDB connection string without quotation marks.
+
+Test the connection:
+
+```
+mongosh $env:MONGODB_URI --eval "db.adminCommand({ping:1})"
+```
+
+The .env.example file provides a connection string template. Real credentials must never be committed to GitHub.
+
+### 3. Generate Sample Data
+
+```
+node data/generate.js
+```
+
+The generator creates 50 venues, 500 attendees, 200 events, and 3000 orders.
+
+### 4. Create Collections and Validators
+
+```
+mongosh $env:MONGODB_URI --file schema/create_collections.js
+```
+
+Warning: This script drops and recreates the project collections. Run it only against a dedicated project database.
+
+### 5. Import Data
+
+Load venues and attendees using insertMany:
+
+```
+node data/load.js
+```
+
+Import events and orders using mongoimport:
+
+```
+mongoimport --uri $env:MONGODB_URI --db Samples --collection events --file data/events.json --jsonArray
+```
+
+```
+mongoimport --uri $env:MONGODB_URI --db Samples --collection orders --file data/orders.json --jsonArray
+```
+
+### 6. Verify Data Integrity
+
+```
+mongosh $env:MONGODB_URI --file data/check_references.js
+```
+
+Expected result:
+
+```
+{
+  eventsWithoutVenue: 0,
+  ordersWithoutAttendee: 0,
+  ordersWithoutEvent: 0,
+  ordersWithoutTier: 0
+}
+```
+
+### 7. Test Schema Validation
+
+```
+mongosh $env:MONGODB_URI --file data/test_validators.js
+```
+
+Invalid documents should be rejected by the collection validators.
+
+## CRUD Operations
+
+| Query | Business Operation |
+|---|---|
+| Q01 | Browse upcoming events |
+| Q02 | View event details |
+| Q03 | Search events |
+| Q04 | View order history |
+| Q05 | Purchase tickets |
+| Q06 | View sales statistics |
+| Q07 | Cancel an order |
+| Q08 | Publish new events |
+| Q09 | Update venue information |
+| Q10 | Safely delete an event |
+
+Run a query using mongosh:
+
+```
+mongosh $env:MONGODB_URI --file queries/midterm/q01_upcoming_Events.js
+```
+
+Run the remaining queries using their corresponding filenames.
+
+Write operations modify the database. Execute Q08 before Q10 because the deletion demonstration uses an event created by Q08.
+
+## Node.js Application
+
+Run the application:
+
+```
+node app/index.js
+```
+
+The application demonstrates:
+
+- Connection to MongoDB Atlas.
+- Reading five upcoming events.
+- Registering a new attendee.
+- Verifying the inserted document.
+- Closing the database connection.
+
+Each execution creates a new demonstration attendee.
+
+## Documentation
+
+### Assignment 3
+
+- Entity Relationship Diagram
+- Collection Relationship Diagram
+
+### Midterm
+
+- [Project Framing and MongoDB Justification](docs/midterm/project_framing.md)
+- [Competitor Analysis](docs/midterm/competitor_analysis.md)
+- [Use Case Diagram](docs/midterm/Use_Case_Diagram.png)
+- [Sequence Diagram](docs/midterm/Sequence_Diagram.png)
+- [Final CRD](docs/midterm/Final_CRD.png)
+
+Editable Draw.io files are also available in the documentation directory.
+
+## Security
+
+Database credentials are stored in environment variables. Sensitive configuration files and node_modules are excluded from version control.
+
+## Academic Information
+
+Astana IT University
+
+School of Software Engineering
+
+Course: Advanced Databases (NoSQL)
+
+Group: SE-2525
+
+Academic Year: 2026–2027
