@@ -1,5 +1,4 @@
-const { MongoClient } = require("mongodb");
-const { randomUUID } = require("crypto");
+const { MongoClient, ObjectId, Decimal128, Int32 } = require("mongodb");
 
 const uri = process.env.MONGODB_URI;
 
@@ -18,7 +17,7 @@ async function main() {
 
         console.log("Connected to MongoDB successfully.");
 
-        
+        // READ: Q1 - Upcoming events
         const events = await db.collection("events")
             .find({
                 status: "scheduled",
@@ -35,30 +34,84 @@ async function main() {
             .limit(5)
             .toArray();
 
-        console.log("\nREAD: Upcoming events");
+        console.log("\nREAD: Q1 - Upcoming events");
         console.table(events);
 
-        
-        const attendee = {
-            fullName: "Demo Attendee",
-            email: `demo-${randomUUID()}@example.com`,
-            phone: "+77012345678",
-            registeredAt: new Date()
-        };
+        // WRITE: Q8 - Publish events
+        const venue = await db.collection("venues").findOne({
+            city: "Astana",
+            capacity: { $gte: 100 }
+        });
 
-        const result = await db.collection("attendees")
-            .insertOne(attendee);
+        if (!venue) {
+            throw new Error("Suitable venue not found.");
+        }
 
-        console.log("\nWRITE: Attendee registration");
+        function createEvent(title, description, category, price, days) {
+            return {
+                title,
+                description,
+                category,
+                city: venue.city,
+                eventDate: new Date(
+                    Date.now() + days * 24 * 60 * 60 * 1000
+                ),
+                venueId: venue._id,
+                venueName: venue.name,
+                status: "scheduled",
+                soldQuantity: new Int32(0),
+                ticketTiers: [
+                    {
+                        tierId: new ObjectId(),
+                        name: "Standard",
+                        price: Decimal128.fromString(price),
+                        totalQuantity: new Int32(100),
+                        availableQuantity: new Int32(100)
+                    }
+                ]
+            };
+        }
+
+        const newEvents = [
+            createEvent(
+                "Astana Developer Conference",
+                "Technology and software development conference",
+                "Tech",
+                "5000",
+                60
+            ),
+            createEvent(
+                "Astana Spring Music Festival",
+                "Live music and entertainment festival",
+                "Music",
+                "7500",
+                90
+            )
+        ];
+
+        const result = await db.collection("events")
+            .insertMany(newEvents);
+
+        console.log("\nWRITE: Q8 - Publish events");
         console.log("Acknowledged:", result.acknowledged);
-        console.log("Inserted ID:", result.insertedId);
+        console.log("Inserted count:", result.insertedCount);
 
-     
-        const registered = await db.collection("attendees")
-            .findOne({ _id: result.insertedId });
+        // Verify inserted documents
+        const published = await db.collection("events")
+            .find({
+                _id: { $in: Object.values(result.insertedIds) }
+            })
+            .project({
+                title: 1,
+                city: 1,
+                venueName: 1,
+                status: 1,
+                soldQuantity: 1
+            })
+            .toArray();
 
-        console.log("\nRegistered attendee:");
-        console.log(registered);
+        console.log("\nPublished events:");
+        console.table(published);
 
     } finally {
         await client.close();
